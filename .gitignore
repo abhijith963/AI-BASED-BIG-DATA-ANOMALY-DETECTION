@@ -1,0 +1,89 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PySpark
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.spark-warehouse/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Data
+data/raw/
+data/processed/
+data/simulated/*.parquet
+data/simulated/*.csv
+*.parquet
+*.csv
+*.json
+
+# Logs
+logs/
+*.log
+spark-logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Model artifacts (optional - may want to track these)
+models/*.pkl
+models/*.joblib
+models/*.model
+
+# Environment variables
+.env
+.env.local
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Documentation build
+docs/_build/
+docs/_static/
+
+# Hadoop/Spark
+hadoop-tmp/
+spark-tmp/
+namenode/
+datanode/
+

@@ -1,0 +1,119 @@
+# Model Configuration File
+# AI-Based Big Data Anomaly Detection System
+
+model:
+  name: anomaly_detector
+  version: 1.0.0
+  description: "Unsupervised Anomaly Detection Model for Big Data"
+  
+  # Training Configuration
+  training:
+    train_split: 0.70
+    validation_split: 0.15
+    test_split: 0.15
+    random_seed: 42
+    validation_strategy: "time_based"  # time_based or random
+    
+  # Preprocessing Configuration
+  preprocessing:
+    standardization: true
+    log_transform_skew_threshold: 2.0
+    pca_variance_explained: 0.95
+    min_variance_threshold: 0.01
+    outlier_capping_percentiles: [0.01, 0.99]
+    
+  # Feature Engineering Configuration
+  features:
+    temporal:
+      include_cyclical: true
+      include_lags: [1, 7, 30]
+      rolling_windows: [24, 168]  # hours: 1 day, 1 week
+      
+    statistical:
+      include_entity_stats: true
+      include_z_scores: true
+      include_percentiles: true
+      
+    interactions:
+      include_interactions: true
+      include_polynomial: true
+      max_polynomial_degree: 2
+      
+  # Model Configuration
+  models:
+    isolation_forest:
+      enabled: true
+      n_estimators: 100
+      contamination: 0.1
+      max_samples: 256
+      max_features: 1.0
+      bootstrap: false
+      random_state: 42
+      n_jobs: -1
+      
+    one_class_svm:
+      enabled: true
+      nu: 0.1
+      kernel: "rbf"
+      gamma: "scale"
+      tol: 0.001
+      
+    local_outlier_factor:
+      enabled: true
+      n_neighbors: 20
+      contamination: 0.1
+      algorithm: "auto"
+      leaf_size: 30
+      metric: "minkowski"
+      p: 2
+      
+  # Model Selection Configuration
+  selection:
+    metric: "f1_score"  # f1_score, precision_recall_auc, roc_auc
+    minimize_false_positives: true
+    minimize_false_negatives: false
+    cost_ratio_fp_to_fn: 1.0  # Cost of false positive vs false negative
+    
+  # Evaluation Configuration
+  evaluation:
+    metrics:
+      - precision_recall_auc
+      - f1_score
+      - precision
+      - recall
+      - false_positive_rate
+      - false_negative_rate
+      - accuracy
+      
+    threshold_optimization: true
+    threshold_search_range: [0.01, 0.99]
+    threshold_search_steps: 100
+    threshold_search_strategy: "grid_search"  # grid_search or bayesian
+    
+    validation_approach: "k_fold"  # k_fold, time_based_split, or single_split
+    k_folds: 5
+    
+  # Inference Configuration
+  inference:
+    batch_size: 10000
+    output_format: "parquet"  # parquet, json, csv
+    output_path: "hdfs:///bigdata/anomaly-detection/results/"
+    include_confidence_scores: true
+    include_feature_importance: false
+    
+  # Performance Configuration
+  performance:
+    use_spark_distributed: true
+    num_partitions: 200
+    executor_memory: "8g"
+    driver_memory: "4g"
+    max_result_size: "2g"
+    
+  # Monitoring Configuration
+  monitoring:
+    log_model_predictions: true
+    log_anomaly_distribution: true
+    track_prediction_drift: true
+    alert_on_drift: true
+    drift_threshold: 0.1
+

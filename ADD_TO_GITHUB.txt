@@ -1,0 +1,51 @@
+========================================
+ADD PROJECT TO GITHUB - SIMPLE GUIDE
+========================================
+
+STEP 1: Install Git (if not installed)
+----------------------------------------
+1. Download: https://git-scm.com/download/win
+2. Install with default settings
+3. RESTART PowerShell after installation
+
+STEP 2: Configure Git (First Time Only)
+----------------------------------------
+Run these commands:
+
+    git config --global user.name "Your Name"
+    git config --global user.email "your.email@example.com"
+
+STEP 3: Create GitHub Repository
+---------------------------------
+1. Go to: https://github.com/new
+2. Repository name: big-data-anomaly-detection
+3. Description: AI-Based Big Data Anomaly Detection System
+4. Choose Public or Private
+5. DO NOT check "Initialize with README"
+6. Click "Create repository"
+
+STEP 4: Add Project to Git
+----------------------------
+Run these commands in PowerShell (in your project folder):
+
+    cd "d:\Big Data Anomaly Detection"
+    git init
+    git add .
+    git commit -m "Initial commit: Complete Big Data Anomaly Detection System"
+    git branch -M main
+    git remote add origin https://github.com/YOUR_USERNAME/big-data-anomaly-detection.git
+    git push -u origin main
+
+IMPORTANT: Replace YOUR_USERNAME with your actual GitHub username!
+
+STEP 5: Verify
+--------------
+Go to your GitHub repository page and check that all files are there.
+
+========================================
+DONE! Your project is now on GitHub!
+========================================
+
+For detailed instructions, see: GITHUB_SETUP.md
+
+
